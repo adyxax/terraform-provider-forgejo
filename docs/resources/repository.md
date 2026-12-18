@@ -52,7 +52,7 @@ resource "forgejo_repository" "organization_example" {
 - `has_pull_requests` (Boolean) If true, the pull requests unit will be enabled. If false, the pull requests unit will be disabled. If unset, the server default will be left as is.
 - `has_releases` (Boolean) If true, the releases unit will be enabled. If false, the releases unit will be disabled. If unset, the server default will be left as is.
 - `has_wiki` (Boolean) If true, the wiki unit will be enabled. If false, the wiki unit will be disabled. If unset, the server default will be left as is.
-- `owner` (String) The name of the organization owning this repository. A null value here means this is a repository belonging to the user whose credentials the provider was instantiated with. Defaults to null.
+- `owner` (String) The name of the organization or user owning this repository. A null value or the name of the user whose credentials the provider was instantiated with means this is a repository belonging to that user. Defaults to null.
 - `private` (Boolean) If true, the repository is private. Defaults to true.
 
 ### Read-Only
