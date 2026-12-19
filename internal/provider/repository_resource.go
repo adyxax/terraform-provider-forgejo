@@ -203,7 +203,7 @@ func (d *RepositoryResource) Schema(ctx context.Context, req resource.SchemaRequ
 			},
 			"owner": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The name of the organization owning this repository. A null value here means this is a repository belonging to the user whose credentials the provider was instantiated with. Defaults to null.",
+				MarkdownDescription: "The name of the organization or user owning this repository. A null value or the name of the user whose credentials the provider was instantiated with means this is a repository belonging to that user. Defaults to null.",
 				Optional:            true,
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -285,7 +285,7 @@ func (d *RepositoryResource) Create(ctx context.Context, req resource.CreateRequ
 	}
 	var repository *client.Repository
 	var err error
-	if data.Owner.IsUnknown() || data.Owner.IsNull() {
+	if data.Owner.IsUnknown() || data.Owner.IsNull() || data.Owner.ValueString() == d.client.AuthenticatedUser() {
 		repository, err = d.client.UserRepositoryCreate(ctx, &createRequest)
 	} else {
 		repository, err = d.client.OrganizationRepositoryCreate(ctx, data.Owner.ValueString(), &createRequest)
